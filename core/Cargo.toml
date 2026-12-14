@@ -6,3 +6,27 @@ edition.workspace = true
 license.workspace = true
 
 [dependencies]
+anyhow = "1.0.105"
+base64 = "0.22"
+boringtun = { version = "0.7.1", default-features = false }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+fs4 = "1.1.1"
+getrandom = "0.3"
+ipnet = { version = "2", features = ["serde"] }
+keyring = "4.2"
+librqbit = { version = "9.1", default-features = false, features = ["default-tls"] }
+librqbit-core = { version = "9.1", default-features = false }
+percent-encoding = "2.3.2"
+reqwest = { version = "0.13", default-features = false, features = ["default-tls", "socks"] }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+smoltcp = { version = "0.14", default-features = false, features = ["std", "medium-ip", "proto-ipv4", "proto-ipv6", "socket-tcp", "socket-tcp-cubic", "socket-udp", "socket-dns", "proto-dns", "async"] }
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "fs", "net", "io-util"] }
+tracing = "0.1.44"
+url = { version = "2", features = ["serde"] }
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
+
+[target."cfg(windows)".dependencies]
+windows-sys = { version = "0.101.0", features = ["Win32_Foundation", "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Networking_WinSock", "Win32_System_IO", "Win32_System_Ioctl"] }
