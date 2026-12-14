@@ -1,0 +1,8 @@
+[package]
+name = "udl-core"
+description = "Uni Downloader core: queue, engines and network logic. Never depends on Tauri."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
