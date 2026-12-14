@@ -1,6 +1,6 @@
 # Universal Downloader: Build Plan
 
-Status: draft v4 (2026-12-14). Phase 0 in progress: workspace, app window and docs done locally; CI pending its first run.
+Status: draft v4 (2026-12-14). Phase 0: Tasks 0.1 and 0.3 done; Task 0.2's CI did not run because the owner's GitHub account is locked for a billing issue (re-run once cleared). Phase 1 done: Tasks 1.1-1.5 pass their checks (UI buttons checked in the running app). Phase 2 done except one check: Tasks 2.1-2.5 pass local seeder tests, and Task 2.4 was checked with the built release exe (a magnet argument adds the task; a second launch hands over and exits). Not yet checked: the Debian netinst download (real internet download; waits for the owner's OK). Phase 3: Tasks 3.2 and 3.4-3.7 done (3.7's readout checked against a throttled local server: shown speed within 6% of the bytes written; the bench CSV check waits for the bench); 3.3 runs on its starting values until the Task 3.1 bench, which needs the owner's OK for real downloads. Phase 4: Tasks 4.1-4.7 and 4.9 done. Task 4.7 decided: DHT stays off on route Tunnel until librqbit accepts an outside UDP socket (`docs/tunnel-choice.md`, `docs/upstream.md`). The WARP registration (4.6) is tested against a mocked API only; the real call waits for the owner's OK. 4.8 waits for the bench. Phase 5: Tasks 5.1-5.5 done, with limits marked `shortcut:` in the code (no NAT-PMP/PCP, no `Route` slow cause yet, no "Trackers dead" reason, as librqbit 9.1 does not report tracker health). Phase 6: Tasks 6.3-6.5 done (the download limit is split between torrents and direct links by how many of each run; README has no screenshots yet). 6.1 (code-signing certificate) and 6.2 (updater signing keys) need the owner.
 - v2 added research on the 1.1.1.1 app (Cloudflare WARP) and a WARP phase.
 - v3 added Phase 4, a built-in VPN ("Tunnel mode"), plus a shared route model, leak checks, key storage and a tunnel row in the bench. Old Phases 4 and 5 became 5 and 6.
 - v4 (owner decisions, 2026-12-14): speed is the top goal, with a 5 MB/s floor. No rented or self-hosted servers: everything must be free and zero-setup. So the built-in VPN now connects to Cloudflare WARP itself, and server setup moved to "Later". Added speed levers: more HTTP segments with work stealing, web seeds, DHT through the tunnel, WARP endpoint picker, and a "why is it slow" readout.
@@ -139,7 +139,7 @@ struct TunnelHandle;                                   // .socks_addr(), .udp_so
 async fn start_tunnel(cfg: &TunnelConfig) -> Result<TunnelHandle>;
 async fn leak_check(route: Route) -> Result<IpAddr>;   // egress IP seen through the given route
 
-enum SlowCause { FewSeeds, Line, Route, Server }       // why speed is under the 5 MB/s floor
+enum SlowCause { Limit, FewPeers, Line, Route, Server } // why speed is under the 5 MB/s floor; Limit = the user's own download limit; Route not built yet
 fn slow_cause(task: &Task, line_bps: Option<u64>) -> Option<SlowCause>;
 ```
 Tauri commands: `add(input, dest)`, `pause(id)`, `resume(id)`, `remove(id, delete_files)`, `list() -> Vec<Task>`, `warp_status() -> WarpStatus`, `route() -> Route`, `set_route(route)`, `tunnel_enable_warp()`, `tunnel_import(conf_text)`, `tunnel_status() -> TunnelStatus`, `leak_check() -> IpAddr`; events `task-updated`, `warp-changed`, `tunnel-changed`.
